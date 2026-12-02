@@ -1339,6 +1339,7 @@ function shootLive(){
 }
 function go(id,dir='fwd'){
   if(id==='my'||id==='home')S.myBack=false;
+  if(id!=='c4'&&S.core)S.core.zoom=null;
   if(id==='search')S.query=''; // every visit to search starts empty, also coming back from a product
   clearTimers();S.repOpen=false;stopCamera();S.listening=false;S.camera=false;S.camLive=false;
   S.screen=id;anim=dir;render();
@@ -2399,9 +2400,15 @@ function stepNote(s){
   if(s.area==='치크')return /바깥|광대/.test(how)?'광대 위에서 바깥쪽으로':'볼 중앙에 동그랗게';
   return /안쪽/.test(how)?'안쪽부터 바깥으로 그라데이션':'립 라인까지 꽉 채우기';
 }
+// 'fill to the lip line' steps use the lip-liner guide (same framing as 07-lip, so the close-up is shared)
+function assetFor(s){
+  const id=lookAssetId(),i=assetStep(s),a=LOOK_ASSETS[id][i];
+  if(i===6&&stepNote(s)==='립 라인까지 꽉 채우기')return['입술 윤곽을 따라 라인을 먼저 잡고, 그 안을 꽉 채워 발라요.',`${id}/08-lipliner-guide.webp`,a[2]];
+  return a;
+}
 let lastGuideNote='';
 function stepGuide(s){
-  const [tip,guide]=LOOK_ASSETS[lookAssetId()][assetStep(s)];
+  const [tip,guide]=assetFor(s);
   lastGuideNote=stepNote(s);
   return `<figure class="pg"><button class="pg-zoom" data-act="zoomOpen" data-v="${s.key}" aria-label="${esc(s.area)} 바르는 위치 크게 보기"><img src="${ASSET_BASE+guide}" alt="${esc(tip)}" loading="lazy" decoding="async"></button>
    <figcaption class="pg-prod">${esc(s.item)}</figcaption></figure>`;
@@ -2410,7 +2417,7 @@ function stepGuide(s){
 function zoomView(){
   const k=S.core;if(!k||!k.zoom)return'';
   const s=lookSteps().find(x=>x.key===k.zoom);if(!s){k.zoom=null;return''}
-  const [tip,guide,close]=LOOK_ASSETS[lookAssetId()][assetStep(s.garea?{...s,area:s.garea}:s)],on=k.zoomGuide!==false;
+  const [tip,guide,close]=assetFor(s.garea?{...s,area:s.garea}:s),on=k.zoomGuide!==false;
   return `<div class="pop-dim" data-act="zoomClose"></div><div class="zoomv" role="dialog" aria-modal="true" aria-label="${esc(s.area)} 크게 보기">
    <div class="zv-h"><b>${esc(stepNote(s.garea?{...s,area:s.garea}:s))}</b><button class="iconbtn" data-act="zoomClose" aria-label="닫기">${ic('close',22)}</button></div>
    <img src="${ASSET_BASE+(on?guide:close)}" alt="${esc(tip)}">
@@ -3478,6 +3485,7 @@ function loadSaved(){
     if(s.photoState==='analyzing'||(s.photoState==='done'&&!s.photo))s.photoState='none';
     if(s.shelf&&s.shelf.state==='analyzing')s.shelf.state=s.shelf.items.length?'done':'none';
     if(s.core&&!s.core.ready)s.core.ready=true;
+    if(s.core)s.core.zoom=null; // an open enlarged view never comes back on reload
     s.photoMode=null; // the on-device-only choice was removed; older saves may still hold it
     // older saves held placeholder names ("○○ 블러 틴트"): swap in the example's real brand names
     if(s.shelf&&s.shelf.items)s.shelf.items.forEach(x=>{if(/^○○/.test(x.name||'')){const d=SHELF_DEMO.find(y=>y.item===x.item);if(d){x.name=d.name;if(x.shade&&/계열|호/.test(x.shade)&&d.shade)x.shade=d.shade}}});
