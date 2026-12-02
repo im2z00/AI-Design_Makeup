@@ -140,8 +140,10 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 /* ---------- S0 ---------- */
 .s0 .body{gap:0;padding-top:12px}
 .s0x{background:linear-gradient(180deg,#FFFFFF 0%,#F3F6FF 100%)}
-.ob-top{flex:none;display:flex;align-items:center;gap:12px;padding:6px 20px 2px;height:40px}
-.ob-prog{flex:1;display:flex;gap:5px}
+.ob-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px 4px;height:46px}
+.s0x>.ob-prog{flex:none;padding:6px 24px 0}
+.ob-prog{display:flex;gap:5px}
+.ob-prog i{flex:1}
 .ob-prog i{flex:1;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
 .ob-prog i::after{content:'';position:absolute;inset:0;background:var(--rose-deep);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .ob-prog i.on::after{transform:scaleX(1)}
@@ -167,6 +169,24 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 .s0x .obp>.body{padding:0;gap:0;overflow:visible!important;flex:none}
 .obp.ob-a,.obp.ob-b{overflow-y:auto;overflow-x:hidden;padding:8px 24px 16px}
 .obp.ob-a .carousel{overscroll-behavior-x:contain}
+.ob-chat{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.oc-who{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--rose-deep);margin-top:4px}
+.oc-who.me{align-self:flex-end;color:var(--ink-3)}
+.oc-ava{width:24px;height:24px;border-radius:50%;background:var(--rose-deep);color:var(--on-accent);display:grid;place-items:center}
+.oc-b{max-width:84%;padding:11px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 6px 16px rgba(30,60,140,.08)}
+.oc-b b{font-size:14.5px;font-weight:800;line-height:1.4}
+.oc-b small{font-size:12px;line-height:1.45;color:var(--ink-2)}
+.oc-b.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;transform-origin:0 100%}
+.oc-b.me{align-self:flex-end;background:var(--rose-deep);color:var(--on-accent);border-radius:18px 18px 6px 18px;transform-origin:100% 100%}
+.oc-b.me small{color:rgba(255,255,255,.82)}
+.oc-typing{align-self:flex-start;display:none;box-sizing:border-box;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;height:0;overflow:hidden;opacity:0}
+.oc-typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:blink 1s infinite}
+.oc-typing i:nth-child(2){animation-delay:.15s}.oc-typing i:nth-child(3){animation-delay:.3s}
+.ob-b .oc-pop{opacity:0;transform:scale(.82) translateY(6px)}
+.ob-b.act .oc-pop{animation:ocPop .42s cubic-bezier(.3,1.4,.5,1) var(--d,0ms) forwards}
+@keyframes ocPop{to{opacity:1;transform:none}}
+.ob-b.act .oc-typing{display:flex;animation:ocTyping calc(var(--e) - var(--d)) linear var(--d) both}
+@keyframes ocTyping{0%,100%{opacity:0;height:0;padding:0 14px;border-width:0;margin-top:-8px}12%,88%{opacity:1;height:32px;padding:12px 14px;border-width:1px;margin-top:0}}
 .ob-b .roles{margin-top:18px}
 .ob-b .roles>div{opacity:0}
 .ob-b.act .roles>div:nth-child(1){animation:obL .45s cubic-bezier(.2,.8,.2,1) 80ms forwards}
@@ -1486,11 +1506,10 @@ const BRAND=`<div class="brand"><img class="logo" src="${LOGO}" alt=""><img clas
 const OB_N=2;
 R.s0=()=>{const i=Math.min(S.obPage||0,OB_N-1);
  return `<div class="scr s0 s0x">${statusBar()}
- <div class="ob-top"><div class="ob-prog" aria-hidden="true">${Array.from({length:OB_N},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
-  <button class="ob-skip" data-act="obSkip" ${i===OB_N-1?'hidden':''}>건너뛰기</button></div>
+ <div class="ob-top">${BRAND}<button class="ob-skip" data-act="obSkip" ${i===OB_N-1?'hidden':''}>건너뛰기</button></div>
+ <div class="ob-prog" aria-hidden="true">${Array.from({length:OB_N},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
  <div class="ob" id="ob" aria-label="서비스 소개">
   <section class="obp ob-a" aria-label="1 / 2"><div class="body">
-  ${BRAND}
   <h1 class="hero-h">화장품은 쌓여 가는데<br><span>매일 같은 화장</span>만 하고 있나요?</h1>
   <p class="hero-s">새로 산, 혹은 사고 싶은 제품 이름 하나만 알려주세요. 내 얼굴과 이미 가진 화장품에 맞춰 <b>어디에, 어떻게</b> 바를지 알려드려요.</p>
   <div class="carousel" id="car" aria-label="서비스 소개">
@@ -1511,16 +1530,19 @@ R.s0=()=>{const i=Math.min(S.obPage||0,OB_N-1);
   <div class="dots" role="tablist">${[0,1,2,3].map(i=>`<button role="tab" aria-label="${i+1}번째 소개" data-act="slide" data-i="${i}" class="${i===S.slide?'on':''}"></button>`).join('')}</div>
   </div></section>
   <section class="obp ob-b" aria-label="2 / 2"><div class="body">
-   <h2 class="ob-t ob-in" style="--d:0ms">AI와 내가<br>나눠서 해요</h2>
-  <div class="roles" aria-label="AI와 내가 하는 일">
-   <div><b>${ic('spark',14)}AI가 해요</b>
-    <span><strong>나에게 맞는 제품·색상 찾기</strong><small>제품 이름만 넣으면 내 피부 호수와 톤에 가까운 색상을 골라 보여줘요</small></span>
-    <span><strong>추구미에 맞는 룩 2가지 추천</strong><small>고른 분위기와 이미 가진 화장품을 섞어 두 가지 방향을 제안해요</small></span>
-    <span><strong>바를 위치·범위 안내</strong><small>내 얼굴 사진 위에 어디부터 어디까지, 어떻게 바를지 표시해요</small></span></div>
-   <div class="me"><b>${ic('user',14)}내가 해요</b>
-    <span><strong>추구미 고르기</strong><small>끌리는 분위기를 고르면 그 방향으로 룩을 맞춰요</small></span>
-    <span><strong>두 룩 중 마음에 드는 쪽 고르기</strong><small>둘 다 아니면 분위기를 바꿔 다시 받아요</small></span></div>
-   <p>사진 속 색상과 얼굴 분석은 AI 추정이라 실제와 다를 수 있어요. 결과마다 근거를 함께 보여드릴게요.</p></div>
+   <div class="ob-chat" aria-label="AI와 내가 하는 일">
+    <div class="oc-who ai oc-pop" style="--d:250ms"><span class="oc-ava">${ic('spark',13)}</span>AI가 해요</div>
+    <div class="oc-typing ai" style="--d:400ms;--e:820ms"><i></i><i></i><i></i></div>
+    <div class="oc-b ai oc-pop" style="--d:820ms"><b>나에게 맞는 제품·색상을 찾아요</b><small>제품 이름만 넣으면 내 피부 호수와 톤에 가까운 색상을 골라 보여줘요</small></div>
+    <div class="oc-typing ai" style="--d:970ms;--e:1390ms"><i></i><i></i><i></i></div>
+    <div class="oc-b ai oc-pop" style="--d:1390ms"><b>추구미에 맞는 룩을 2가지 추천해요</b><small>고른 분위기와 이미 가진 화장품을 섞어 두 가지 방향을 제안해요</small></div>
+    <div class="oc-typing ai" style="--d:1540ms;--e:1960ms"><i></i><i></i><i></i></div>
+    <div class="oc-b ai oc-pop" style="--d:1960ms"><b>바를 위치·범위를 알려줘요</b><small>사진 위에 어디부터 어디까지, 어떻게 바를지 표시해요</small></div>
+    <div class="oc-who me oc-pop" style="--d:2310ms">내가 해요</div>
+    <div class="oc-b me oc-pop" style="--d:2570ms"><b>추구미는 제가 고를게요</b><small>끌리는 분위기를 고르면 그 방향으로 룩을 맞춰요</small></div>
+    <div class="oc-b me oc-pop" style="--d:2830ms"><b>두 룩 중 마음에 드는 쪽도요</b><small>둘 다 아니면 분위기를 바꿔 다시 받아요</small></div>
+   </div>
+   <p class="ob-note ob-in" style="--d:3130ms">사진 속 색상과 얼굴 분석은 AI 추정이라 실제와 다를 수 있어요. 결과마다 근거를 함께 보여드릴게요.</p>
   </div></section>
  </div>
  <div class="foot"><button class="cta ob-cta" data-act="obNext" id="obcta">${i===OB_N-1?'1분 만에 시작하기':'다음'}</button></div></div>`};
