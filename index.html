@@ -101,6 +101,16 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .foot.tall{height:auto}
 .cta{width:100%;height:56px;border-radius:16px;background:var(--rose-deep);color:var(--on-accent);font-size:17px;font-weight:700;transition:background .2s,transform .1s}
 .cta:active:not(:disabled){transform:scale(.985)}
+:where(.chip,.mood,.pcc,.dr-h,.lk-main,.candc,.tmk,.dir,.sbtn,.pbtn,.pg-zoom,.rec-g a,.mr-add,.my-reedit,.prow2,.psug){transition:transform .12s ease,background-color .15s,border-color .15s,box-shadow .15s}
+:where(.chip,.mood,.pcc,.lk-main,.candc,.tmk,.dir,.sbtn,.pbtn,.pg-zoom,.rec-g a,.mr-add,.my-reedit,.prow2,.psug):active{transform:scale(.97)}
+.dr-h:active{transform:scale(.99)}
+.rs.rv{opacity:0;transform:translateY(14px)}
+.rs.rv.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+.pg-zoom img,.vis.photo img{opacity:0;transition:opacity .35s ease}
+.pg-zoom img.ld,.vis.photo img.ld{opacity:1}
+.pg-zoom:hover img{filter:brightness(1.03)}
+.zoomv.zin{animation:zin .22s ease-out}
+@keyframes zin{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%)}}
 .cta:disabled{background:var(--line);color:var(--ink-3);cursor:not-allowed}
 .sublink{display:block;margin:10px auto 0;font-size:13px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:var(--ink);transform:translateX(-50%);z-index:40;pointer-events:none}
@@ -143,6 +153,8 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 .slide .step{font-size:12px;font-weight:700;color:var(--rose-deep);letter-spacing:.02em}
 .slide h3{margin:-8px 0 0;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .slide p{margin:-8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.slide .vis.photo{background:#F4EFEC}
+.slide .vis.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
 .slide .vis{height:196px;border-radius:12px;background:var(--sand);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
 .dots button{width:7px;height:7px;border-radius:4px;background:var(--line);transition:all .25s}
@@ -1150,6 +1162,8 @@ S=fresh();
 const nm=()=>(S.nick.trim()||'회원')+'님';
 let uid=1;const newId=()=>'st'+(uid++);
 const timers=new Set();
+let carTok=0;
+const seenSteps=new Set(); // look steps already revealed (no replay on re-render) // intro carousel autoplay: only the latest binding runs
 function later(fn,ms){const t=setTimeout(()=>{timers.delete(t);fn()},ms);timers.add(t);return t}
 let reqSeq=0; // bumps on navigation so a late recognition result is dropped
 function clearTimers(){timers.forEach(clearTimeout);timers.clear();reqSeq++}
@@ -1398,24 +1412,8 @@ R.s0=()=>`<div class="scr s0">${statusBar()}
     <div class="vis"><div class="hero-face"><img src="${MOOD_IMG.natural}" alt="예시 얼굴 사진"></div>
      <span class="mini-tag rose" style="top:22px;left:16px">#차분·무드</span><span class="mini-tag" style="bottom:26px;right:14px">보유 쿠션 그대로</span><span class="mini-tag" style="top:70px;right:12px">코랄 틴트 + 새 섀도우</span></div></section>
    <section class="slide" aria-label="3 / 4"><span class="step">STEP 3</span><h3>바를 위치·범위·방법 가이드</h3><p>내 눈매에 맞춰 어디까지, 어떻게 바를지 짚어드려요.</p>
-    <div class="vis"><svg viewBox="0 0 260 150" width="100%" height="100%" aria-hidden="true">
-      <defs><radialGradient id="s3Skin" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#FCEBDF"/><stop offset="1" stop-color="#F1D3C1"/></radialGradient>
-       <linearGradient id="s3Lid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EBC2B0" stop-opacity=".95"/><stop offset="1" stop-color="#F2D4C6" stop-opacity="0"/></linearGradient>
-       <clipPath id="s3Eye"><ellipse cx="130" cy="90" rx="44" ry="29"/></clipPath></defs>
-      <rect width="260" height="150" fill="url(#s3Skin)"/>
-      <path d="M72 34c24-10 66-12 104-4" stroke="#9A7B6B" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <ellipse cx="130" cy="76" rx="66" ry="36" fill="url(#s3Lid)"/>
-      <g fill="#FFFFFF" opacity=".9"><circle cx="122" cy="58" r="2.2"/><circle cx="136" cy="54" r="1.5"/><circle cx="146" cy="62" r="1.8"/><circle cx="114" cy="66" r="1.3"/><circle cx="130" cy="64" r="1.1"/></g>
-      <ellipse cx="130" cy="90" rx="44" ry="29" fill="#FFFFFF"/>
-      <g clip-path="url(#s3Eye)"><circle cx="130" cy="92" r="26" fill="#7A5242"/><circle cx="130" cy="93" r="11.5" fill="#3A2420"/></g>
-      <circle cx="140" cy="82" r="7" fill="#FFFFFF"/><circle cx="121" cy="102" r="3" fill="#FFFFFF" opacity=".8"/>
-      <path d="M86 90c6-38 82-38 88 0" stroke="#4A332C" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M100 128c18 7 42 7 60 0" stroke="#FFF6EF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".95"/>
-      <path d="M62 84c18-56 118-56 136 0" fill="none" stroke="#2F6BFF" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <path d="M174 90l14-5" stroke="#2F6BFF" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
-      <circle cx="98" cy="44" r="11" fill="#2F6BFF"/><text x="98" y="48.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">1</text>
-      <circle cx="204" cy="78" r="11" fill="#2F6BFF"/><text x="204" y="82.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">2</text>
-      <text x="130" y="143" font-size="11.5" fill="#556070" text-anchor="middle" font-family="Noto Sans KR,sans-serif">① 눈두덩 1/2까지 손가락으로  ② 눈꼬리 3mm 빼기</text></svg></div></section>
+    <div class="vis photo"><img src="assets/lookpick/natural/02-shadow-guide.webp" alt="눈두덩 바르는 범위가 파란 점선으로 표시된 예시 사진" loading="lazy">
+     <span class="mini-tag rose" style="top:12px;left:12px">① 눈두덩 범위</span><span class="mini-tag" style="bottom:12px;right:12px">② 위쪽 경계는 풀어주기</span></div></section>
    <section class="slide" aria-label="4 / 4"><span class="step">STEP 4</span><h3>추천 이유 보고, 원하는 대로 바꾸기</h3><p>왜 이렇게 추천했는지 보여드려요. 마음에 안 드는 단계만 골라 바꿀 수 있어요.</p>
     <div class="vis"><div class="mini-res"><div class="mr-h"><b>뮤트 음영 룩</b><span>추구미 #뮤트</span><span>여름 뮤트</span><span>고민 3개 반영</span></div>
      <div class="mr-why"><i>왜?</i>여름 뮤트에 어울리는 로즈 브라운이라 골랐어요. 눈두덩 칙칙함은 베이지로 먼저 정리해요.</div>
@@ -2418,7 +2416,8 @@ function zoomView(){
   const k=S.core;if(!k||!k.zoom)return'';
   const s=lookSteps().find(x=>x.key===k.zoom);if(!s){k.zoom=null;return''}
   const [tip,guide,close]=assetFor(s.garea?{...s,area:s.garea}:s),on=k.zoomGuide!==false;
-  return `<div class="pop-dim" data-act="zoomClose"></div><div class="zoomv" role="dialog" aria-modal="true" aria-label="${esc(s.area)} 크게 보기">
+  const fresh=k.zoomFresh;k.zoomFresh=false;
+  return `<div class="pop-dim" data-act="zoomClose"></div><div class="zoomv ${fresh?'zin':''}" role="dialog" aria-modal="true" aria-label="${esc(s.area)} 크게 보기">
    <div class="zv-h"><b>${esc(stepNote(s.garea?{...s,area:s.garea}:s))}</b><button class="iconbtn" data-act="zoomClose" aria-label="닫기">${ic('close',22)}</button></div>
    <img src="${ASSET_BASE+(on?guide:close)}" alt="${esc(tip)}">
    <div class="zv-f"><button class="zv-tg" role="switch" aria-checked="${on}" data-act="zoomGuide"><i></i>가이드 ${on?'켜짐':'꺼짐'}</button><small>${esc(tip)}</small></div></div>`;
@@ -2447,7 +2446,7 @@ R.c4=()=>{const k=S.core;
    <div class="lbrow2">
     ${skipped?`<span class="skipped">· 뺀 단계 ${skipped}개 <button data-act="cUnskip">되돌리기</button></span>`:''}</div>
    <small>아래로 내리면 순서대로 볼 수 있어요</small></div>
-  <ol class="rsteps" aria-label="메이크업 단계">${steps.map((s,j)=>{const gd=stepGuide(s.garea?{...s,area:s.garea}:s),nt=lastGuideNote;return `<li class="rs ${s.tag==='NEW'?'new':''}">
+  <ol class="rsteps" aria-label="메이크업 단계">${steps.map((s,j)=>{const gd=stepGuide(s.garea?{...s,area:s.garea}:s),nt=lastGuideNote;return `<li class="rs ${s.tag==='NEW'?'new':''}" data-k="${s.key}">
     <div class="rs-h"><span class="num">${j+1}</span><span class="rs-t"><span class="rs-cat">${s.area}<span class="badge2 ${s.tag==='NEW'?'new':''}">${s.tag==='NEW'?'관심 제품':s.tag}</span><span class="srcb ${s.tag==='NEW'?'new':s.est?'est':''}">${s.tag==='NEW'?'C1에서 고른 제품':s.src}${s.est?' · 색상 추정':''}</span></span><b>${esc(nt||s.item)}</b></span></div>
     <div class="rs-b"><div class="sguide">${gd}</div>
      <p class="how">${esc(s.how)}</p>
@@ -2601,6 +2600,13 @@ function bindScreen(){
   const car=dev.querySelector('#car');
   if(car){
     car.scrollLeft=S.slide*(car.clientWidth-36);
+    const tok=++carTok,hold=()=>{car.dataset.hold=Date.now()};
+    ['pointerdown','wheel','touchstart','keydown','mouseenter'].forEach(ev=>car.addEventListener(ev,hold,{passive:true}));
+    dev.querySelectorAll('.dots button').forEach(b=>b.addEventListener('click',hold));
+    const auto=()=>{if(tok!==carTok||!dev.contains(car))return;
+      if(Date.now()-(+car.dataset.hold||0)<7000){later(auto,1500);return}
+      const n=car.querySelectorAll('.slide').length,w=car.querySelector('.slide').offsetWidth+12;car.scrollTo({left:w*((S.slide+1)%n),behavior:'smooth'});later(auto,3800)};
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)later(auto,3800);
     car.addEventListener('scroll',()=>{const w=car.querySelector('.slide').offsetWidth+12;const i=Math.round(car.scrollLeft/w);if(i!==S.slide){S.slide=i;dev.querySelectorAll('.dots button').forEach((b,k)=>b.classList.toggle('on',k===i))}},{passive:true});
   }
   const nick=dev.querySelector('#nick');
@@ -2658,6 +2664,16 @@ function bindScreen(){
   });
   dev.querySelector('form[data-dirform]')?.addEventListener('submit',e=>{e.preventDefault();const t=String(new FormData(e.target).get('t')).trim();if(!t)return;applyDirFb(t.slice(0,20),dirKind(t))});
   dev.querySelector('form[data-ownform]')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target),name=String(d.get('name')).trim();if(!name)return;S.owned=S.owned||[];S.owned.push({id:newId(),type:String(d.get('type')),name,src:'직접 추가'});S.ownAdding=false;render();toast(`‘${name}’을(를) 보유 제품에 담았어요`)});
+  const rs=dev.querySelectorAll('.rsteps>.rs'),box=dev.querySelector('.c4body');
+  if(rs.length&&box){
+    // reveal each step once as it scrolls into view (plain position check, so it never gets stuck hidden)
+    const tag=(S.core&&S.core.variant)+'|'+(S.core&&S.core.ver),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rs.forEach(li=>{if(still||seenSteps.has(tag+li.dataset.k))li.classList.add('in');else li.classList.add('rv')});
+    const check=()=>{const lim=box.getBoundingClientRect().bottom-24;box.querySelectorAll('.rs.rv:not(.in)').forEach(li=>{if(li.getBoundingClientRect().top<lim){li.classList.add('in');seenSteps.add(tag+li.dataset.k)}})};
+    box.addEventListener('scroll',check,{passive:true});
+    check();later(check,60);
+  }
+  dev.querySelectorAll('.pg-zoom img,.vis.photo img').forEach(im=>{if(im.complete)im.classList.add('ld');else im.addEventListener('load',()=>im.classList.add('ld'),{once:true})});
   const hq=dev.querySelector('#haveq');
   if(hq){hq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dev.querySelector('[data-act=cHaveEnter]').click()}});
     hq.addEventListener('input',()=>{S.core.haveQ=hq.value;dev.querySelector('#havesug').innerHTML=haveSugHTML(S.core,hq.value)})}
@@ -2826,7 +2842,7 @@ dev.addEventListener('click',e=>{
     case 'cfNext':scrollToStep(S.core.step+1);break;
     case 'cPlay':S.core.playing=!S.core.playing;render();break;
     case 'cSrc':S.core.src=v;render();break;
-    case 'zoomOpen':S.core.zoom=v;S.core.zoomGuide=true;render();break;
+    case 'zoomOpen':S.core.zoom=v;S.core.zoomGuide=true;S.core.zoomFresh=true;render();break;
     case 'zoomClose':S.core.zoom=null;render();break;
     case 'zoomGuide':S.core.zoomGuide=S.core.zoomGuide===false;render();break;
     case 'cVid':S.core.vid=+v;render();break;
