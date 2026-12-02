@@ -2721,12 +2721,12 @@ function render(){
   if(S.core&&!S.core.v2)S.core=Object.assign(coreState(S.core.q),S.core,{v2:true,alt:{}});
   const keep={};
   ['chat','steps'].forEach(id=>{const e=dev.querySelector('#'+id);if(e)keep[id]=e.scrollTop});
-  const bodyScroll=dev.querySelector('.body')?.scrollTop||0;
+  const bodyScroll=dev.querySelector('.body')?.scrollTop||0,c4Scroll=dev.querySelector('.c4body')?.scrollTop||0;
   const focusId=document.activeElement&&dev.contains(document.activeElement)?document.activeElement.id:null;
   dev.innerHTML=R[S.screen]()+'<div class="home-ind"></div>';
   const scr=dev.querySelector('.scr');
   if(anim){scr.classList.add(anim==='back'?'in-back':'in-fwd');}
-  else{const b=dev.querySelector('.body');if(b)b.scrollTop=bodyScroll;Object.entries(keep).forEach(([id,v])=>{const e=dev.querySelector('#'+id);if(e)e.scrollTop=v})}
+  else{const b=dev.querySelector('.body');if(b)b.scrollTop=bodyScroll;const c4=dev.querySelector('.c4body');if(c4)c4.scrollTop=c4Scroll;Object.entries(keep).forEach(([id,v])=>{const e=dev.querySelector('#'+id);if(e)e.scrollTop=v})}
   anim='';
   const chat=dev.querySelector('#chat');if(chat)chat.scrollTop=chat.scrollHeight;
   if(focusId){const f=dev.querySelector('#'+focusId);if(f&&f.tagName!=='BUTTON')f.focus()}
