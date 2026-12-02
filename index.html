@@ -2478,7 +2478,7 @@ function photoGuide(s){
     <g clip-path="url(#${id}c)"><svg width="200" height="125" viewBox="${view}" preserveAspectRatio="xMidYMid slice">
      <defs><filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${f(ipd*.04)}"/></filter><filter id="${id}s" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="${f(ipd*.004)}"/></filter></defs>
      <image href="${G.src}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" style="filter:brightness(1.05) contrast(.97)"/>${marks}</svg></g></svg>
-   <figcaption><b>어디에 · 어떻게</b>${note}${G.own?'':'<small>예시 얼굴 · 내 사진을 올리면 내 얼굴로 보여드려요</small>'}</figcaption></figure>`;
+   <figcaption>${note}</figcaption></figure>`;
 }
 function stepGuide(s){
   return photoGuide(s); // always drawn on a real face photo (own, or the look's reference photo)
