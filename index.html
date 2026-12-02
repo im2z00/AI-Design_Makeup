@@ -707,11 +707,14 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 .rs-b .fix span{background:var(--rose-tint);color:var(--rose-deep)}
 .rs-b .cact{margin-top:2px}
 .fix-more{display:flex;align-items:center;gap:3px;margin-top:4px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--rose-deep)}
-.recs{margin:0 16px 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.recs .rs-vt{margin:0 0 8px}
+.recs{margin:0 16px 14px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.recs .rs-vt{margin:0;padding:10px 12px;background:var(--rose-deep);color:var(--on-accent);font-size:13.5px}
+.recs .rs-vt .ic{color:var(--on-accent)}
+.recs>.rec-g{padding:12px 12px 0}
+.rec-cat{flex:none;display:inline-block;font-size:12.5px;font-weight:800;color:var(--rose-deep);background:var(--rose-tint);border-radius:8px;padding:3px 9px}
 .rec-g{display:flex;flex-direction:column;gap:6px}
-.rec-g+.rec-g{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.rec-g>b{display:flex;flex-direction:column;font-size:13px;font-weight:800}
+.rec-g+.rec-g{margin-top:12px;border-top:1px solid var(--line)}
+.rec-g>b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px;font-weight:800}
 .rec-g>b small{font-size:11px;font-weight:500;color:var(--ink-3)}
 .rec-g ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .rec-g a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--sand);color:var(--ink);text-decoration:none;font-size:12.5px;transition:background .15s}
@@ -719,7 +722,7 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 .rec-g .rec-rk{flex:none;width:18px;height:18px;line-height:1;border-radius:50%;background:var(--rose-deep);color:var(--on-accent);font-size:10.5px;font-weight:800;display:grid;place-items:center}
 .rec-g .rec-nm{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec-g .rec-go{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--rose-deep)}
-.rec-note{margin:8px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.4}
+.rec-note{margin:0;padding:10px 12px 12px;font-size:10.5px;color:var(--ink-3);line-height:1.4}
 .rs-vt{margin:4px 16px 6px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800}
 .c4body{isolation:isolate;position:relative;z-index:0;flex:1;display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden;padding:0 0 8px}
 .c4body>*{flex-shrink:0}
@@ -2447,7 +2450,7 @@ R.c4=()=>{const k=S.core;
      <div class="cact" aria-label="이 단계만 바꾸기"><button data-act="cAlt" data-v="${s.key}">${ic('pencil',12)}다른 방법</button>${s.tag!=='NEW'?`${s.alts>1?`<button data-act="cSwap" data-v="${s.key}">다른 제품</button>`:''}<button data-act="cSkip" data-v="${s.key}">빼기</button>`:''}</div></div></li>`}).join('')}</ol>
   ${(()=>{const recs=[...new Set(steps.map(s=>s.fix&&s.fix.rec).filter(Boolean))];if(!recs.length)return'';
     return `<section class="recs" aria-label="함께 쓰면 좋은 제품"><p class="rs-vt">${ic('bag',14,2)}함께 쓰면 좋은 제품</p>
-    ${recs.map(r=>`<div class="rec-g"><b>${r}<small>가진 제품으로도 할 수 있지만, 있으면 더 좋아요</small></b><ol>${(REC_PICKS[r]||[]).map((n,i)=>`<li><a href="${recLink(n)}" target="_blank" rel="noopener"><span class="rec-rk">${i+1}</span><span class="rec-nm">${esc(n)}</span><span class="rec-go">올리브영${ic('chevR',12,2.2)}</span></a></li>`).join('')}</ol></div>`).join('')}
+    ${recs.map(r=>`<div class="rec-g"><b><span class="rec-cat">${r}</span><small>가진 제품으로도 할 수 있지만, 있으면 더 좋아요</small></b><ol>${(REC_PICKS[r]||[]).map((n,i)=>`<li><a href="${recLink(n)}" target="_blank" rel="noopener"><span class="rec-rk">${i+1}</span><span class="rec-nm">${esc(n)}</span><span class="rec-go">올리브영${ic('chevR',12,2.2)}</span></a></li>`).join('')}</ol></div>`).join('')}
     <p class="rec-note">광고·제휴 없이 고른 제품이에요. 실시간 판매 순위를 불러올 수 없어 많이 찾는 대표 제품으로 골랐고, 누르면 올리브영 검색 결과로 이동해요.</p></section>`})()}
   <p class="rs-vt">${ic('play',14,2)}활용 영상</p>
   ${(()=>{const ri=RANK.findIndex(r=>r[0]===k.prodName||r[0]===k.q),vids=ri>=0&&YT_VIDS[ri+1]||[],q=encodeURIComponent((k.prodName||k.q)+' 메이크업');
