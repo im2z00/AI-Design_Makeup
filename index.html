@@ -581,6 +581,27 @@ h1.title{margin:0;font-size:24px;line-height:1.36;font-weight:800;letter-spacing
 .pairsug button:last-child{border-bottom:0}
 .pairsug small{flex:none;font-size:11px;color:var(--rose-deep);font-weight:700;background:var(--rose-tint);border-radius:6px;padding:1px 6px}
 .pairhint{font-size:12px;color:var(--ink-3);padding:4px}
+.xbox{display:flex;flex-direction:column;gap:8px}
+.xbox .search.sm{flex:none;width:100%;box-shadow:0 4px 14px rgba(47,107,255,.10)}
+.xbox .pairsug{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.xbox .pairsug:empty{display:none}
+.xhint{font-size:11.5px;font-weight:700;color:var(--ink-3);padding:8px 4px 2px}
+.xlist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.xitem{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 9px 12px}
+.xitem b{flex:1;min-width:0;font-size:14px;font-weight:700}
+.xitem small,.xrow small{flex:none;font-size:11px;font-weight:700;color:var(--rose-deep);background:var(--rose-tint);border-radius:6px;padding:1px 6px}
+.xitem button{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--ink-3)}
+.xfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xfoot span{font-size:12px;color:var(--ink-3)}
+.xfoot .chip{flex:none}
+.xcard{margin:12px 16px 0;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:8px}
+.xcard h4{margin:0;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+.xrow{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
+.xrow:first-of-type{border-top:0;padding-top:0}
+.xrow div{display:flex;align-items:center;gap:6px}
+.xrow b{font-size:13.5px}
+.xrow p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.xrow small.mid{color:#8A5600;background:#FFF1D6}
 .swc.ph{padding-left:6px}
 .shade-hint{margin:-2px 0 8px;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--rose-deep)}
 .swc.best{border-color:var(--rose)}
@@ -2179,6 +2200,7 @@ R.c2=()=>{const k=S.core,known=k.haveManual?null:shelfFor(...HAVE_TYPES[k.cat]);
  // A vanity match is offered, not assumed: the user decides whether the look builds on it.
  const KNOWN_OPTS=[['yes','네, 함께 쓰는 방법 알려주세요'],['no','아니요, 관심 제품만 볼래요'],['other','다른 제품이랑 쓸래요']];
  const pickedKnown=KNOWN_OPTS.find(([v])=>v===k.useKnown),rule=pairRule(k);
+ const ready=k.occ&&k.have&&(known||k.haveDone||!k.haveOpt)&&(!rule||k.pair&&k.pair.done),xs=k.extra||[];
  return `<div class="scr">${statusBar()}${coreTop('몇 가지만 여쭤볼게요')}
  <div class="body">
   ${aiNote('단계적 입력','나머지는 온보딩에서 알려주신 추구미·퍼스널컬러·화장대·고민·얼굴 분석으로 채울게요.')}
@@ -2195,8 +2217,34 @@ R.c2=()=>{const k=S.core,known=k.haveManual?null:shelfFor(...HAVE_TYPES[k.cat]);
      <div class="pairsug" id="pairsug">${pairSugHTML(rule,k.pair.q||'')}</div></div>`:''}
    ${k.pair&&k.pair.done?(k.pair.item?`<div class="msg me">${esc(k.pair.item)} 있어요</div><div class="ai-row"><span class="ava">${ic('spark',16)}</span><div class="msg ai">좋아요. <b>${esc(k.pair.item)}</b>도 함께 쓰는 방법으로 보여드릴게요. 마이페이지 보유 제품에도 담아뒀어요.</div></div>`
      :`<div class="msg me">없어요, 없이 시작할게요</div><div class="ai-row"><span class="ava">${ic('spark',16)}</span><div class="msg ai">${esc(rule.noneMsg)}</div></div>`):''}</div>`:''}
+  ${ready?`<div class="qa"><div class="ai-row"><span class="ava">${ic('spark',16)}</span><div class="msg ai">함께 보고 싶은 관심 제품이 더 있나요?</div></div><small class="why">같이 넣으면 한 룩 안에서 쓰는 순서와, 각각 맞는지까지 봐드려요</small>
+   <div class="chips"><button class="chip" data-act="cXYes" aria-pressed="${k.extraAsk==='yes'}">더 넣을게요</button><button class="chip" data-act="cXNo" aria-pressed="${k.extraAsk==='no'}">이 제품만 볼게요</button></div>
+   ${k.extraAsk==='no'?`<div class="msg me">이 제품만 볼게요</div>`:''}
+   ${k.extraAsk==='yes'?(k.extraDone&&xs.length?`<div class="msg me">${esc(xs.map(x=>x.name).join(', '))}도 같이 볼래요</div><div class="ai-row"><span class="ava">${ic('spark',16)}</span><div class="msg ai">좋아요. ${xs.map(x=>`<b>${esc(x.name)}</b>(${x.cat})`).join(', ')}도 룩에 함께 넣고, 구매 결정에서 각각 맞는지 봐드릴게요.</div></div><button class="sublink" data-act="cXEdit">관심 제품 고치기</button>`
+    :`<div class="xbox">${xs.length?`<ul class="xlist">${xs.map((x,i)=>`<li class="xitem"><b>${esc(x.name)}</b><small>${x.cat}</small><button data-act="cXDel" data-v="${i}" aria-label="${esc(x.name)} 빼기">${ic('close',14,2.4)}</button></li>`).join('')}</ul>`:''}
+     ${xs.length<XMAX?`<form class="search sm" id="xform" role="search">${ic('search',20,2)}<input id="xq" placeholder="요즘 눈여겨본 제품이 있나요?" value="${esc(k.extraQ||'')}" aria-label="관심 제품 더 검색" enterkeyhint="done" autocomplete="off">
+      <button type="button" class="clr" data-act="cXClear" aria-label="검색어 지우기" ${k.extraQ?'':'hidden'}>${ic('close',14,2.4)}</button></form>
+     <div class="pairsug" id="xsug">${xSugHTML(k.extraQ||'')}</div>`:''}
+     <div class="xfoot"><span>${xs.length}/${XMAX}개 · 브랜드나 제품명으로 찾아보세요</span>${xs.length?`<button class="chip" data-act="cXDone" aria-pressed="true">다 넣었어요</button>`:''}</div></div>`):''}</div>`:''}
  </div>
  <div class="foot"><button class="cta" data-act="coreNext" ${k.occ&&k.have&&(known||k.haveDone||!k.haveOpt)&&(!rule||k.pair&&k.pair.done)?'':'disabled'}>룩 만들기</button></div></div>`};
+// Extra interest products asked in C2: up to 3, searched like the home search box.
+const XMAX=3;
+function guessCat(n){const r=RANK.find(r=>r[0]===n)||RANK.find(r=>r[0].includes(n));if(r)return r[1];return /틴트|립|글로스|립스틱|라커|밤/.test(n)?'립':/쿠션|파운데이션|컨실러|프라이머|파우더|베이스/.test(n)?'베이스':/블러[셔쉬]|치크|컨투어|하이라이터|쉐딩|셰이딩/.test(n)?'치크':'아이'}
+function xSugHTML(q){const k=S.core,s=q.trim().toLowerCase(),taken=new Set([k.prodName,k.q,...(k.extra||[]).map(x=>x.name)]);
+ const ws=s.split(/\s+/).filter(Boolean);
+ const list=RANK.filter(r=>!taken.has(r[0])&&(!s||ws.every(w=>r[0].toLowerCase().includes(w)))).slice(0,5);
+ if(!list.length)return s?`<p class="xhint">순위에 없는 제품이에요. 입력한 이름 그대로 넣으려면 Enter를 눌러주세요</p>`:'';
+ return (s?'':'<p class="xhint">지금 인기 제품</p>')+list.map(r=>`<button class="psug" data-act="cXPick" data-v="${esc(r[0])}"><b>${esc(r[0])}</b><small>${r[1]}</small></button>`).join('')}
+function addExtra(n){const k=S.core;n=(n||'').trim();if(!n){toast('제품 이름을 입력해 주세요');return false}
+ k.extra=k.extra||[];if(n===k.prodName||n===k.q||k.extra.some(x=>x.name===n)){toast('이미 넣은 제품이에요');return false}
+ if(k.extra.length>=XMAX){toast(`관심 제품은 ${XMAX}개까지 더 넣을 수 있어요`);return false}
+ k.extra.push({name:n,cat:guessCat(n)});k.extraQ='';return true}
+// A second interest product: where it goes in the look, and whether it is worth buying next to the first.
+function extraFit(x){const k=S.core,own=ownedAll().find(o=>(HAVE_TYPES[x.cat]||[]).includes(o.type));
+ if(x.cat===k.cat)return['mid','조건부',`${josa(k.prodName,'과','와')} 같은 ${x.cat} 제품이라 역할이 겹쳐요. 하나를 먼저 써 보고 정해도 늦지 않아요`];
+ if(own)return['mid','조건부',`가진 ${josa(own.name,'과','와')} 비슷한 역할이에요. 발색만 나란히 비교해 보세요`];
+ return['good','잘 맞아요',`이 룩의 ${x.cat} 단계에 넣으면 돼요. 가진 제품과 겹치지 않아요`]}
 // "파운데이션 있어요" → which foundation? suggestions from the vanity first, then the ranking
 const haveType=k=>{const o=k.haveOpt||'';return (HAVE_TYPES[k.cat]||[]).find(ty=>o.includes(ty))||/섀도우/.test(o)&&'섀도우'||/블러셔/.test(o)&&'블러셔'||/틴트/.test(o)&&'틴트'||/립/.test(o)&&'립스틱'||(HAVE_TYPES[k.cat]||['제품'])[0]};
 function haveSugHTML(k,q){
@@ -2460,7 +2508,7 @@ function lookSteps(){
   return steps;
 }
 // Conditions shown on the result and in the adjust sheet.
-const condTags=k=>[`추구미 ${lookTag(k.variant)}`,`${k.occ||'데일리'}용`,...(S.pc&&S.pc!=='unknown'?[pcLabel()]:[]),k.tone,...((S.concerns||[]).length?[`고민 ${S.concerns.length}개`]:[])];
+const condTags=k=>[`추구미 ${lookTag(k.variant)}`,`${k.occ||'데일리'}용`,...(S.pc&&S.pc!=='unknown'?[pcLabel()]:[]),k.tone,...((S.concerns||[]).length?[`고민 ${S.concerns.length}개`]:[]),...((k.extra||[]).length?[`관심 제품 +${k.extra.length}`]:[])];
 const SNAP_KEYS=['variant','tone','diff','time','alt','skip','swap','easy','preferOwn','regen','ver'];
 function snapCore(){const k=S.core,o={};SNAP_KEYS.forEach(x=>o[x]=JSON.parse(JSON.stringify(k[x])));o.steps=lookSteps().map(s=>({key:s.key,area:s.area,item:s.item,how:s.how}));o.tags=condTags(k);return o}
 // Keep the current version for comparison, apply the change, then show a short rebuild.
@@ -2560,6 +2608,7 @@ R.c4=()=>{const k=S.core;
    <div class="lbrow2">
     ${skipped?`<span class="skipped">· 뺀 단계 ${skipped}개 <button data-act="cUnskip">되돌리기</button></span>`:''}</div>
    <small>아래로 내리면 순서대로 볼 수 있어요</small></div>
+  ${(k.extra||[]).length?`<div class="xcard"><h4>${ic('plus',14,2.4)}함께 넣은 관심 제품</h4>${k.extra.map(x=>`<div class="xrow"><div><b>${esc(x.name)}</b><small>${x.cat}</small></div><p>${x.cat===k.cat?`${esc(k.prodName)} 대신 같은 ${x.cat} 단계에 써도 돼요`:`${x.cat} 단계에서 이 제품으로 발라요`}</p></div>`).join('')}</div>`:''}
   <ol class="rsteps" aria-label="메이크업 단계">${steps.map((s,j)=>{const gd=stepGuide(s.garea?{...s,area:s.garea}:s),nt=lastGuideNote;return `<li class="rs ${s.tag==='NEW'?'new':''}" data-k="${s.key}">
     <div class="rs-h"><span class="num">${j+1}</span><span class="rs-t"><span class="rs-cat">${s.area}<span class="badge2 ${s.tag==='NEW'?'new':''}">${s.tag==='NEW'?'관심 제품':s.tag}</span><span class="srcb ${s.tag==='NEW'?'new':s.est?'est':''}">${s.tag==='NEW'?'C1에서 고른 제품':s.src}${s.est?' · 색상 추정':''}</span></span><b>${esc(nt||s.item)}</b></span></div>
     <div class="rs-b"><div class="sguide">${gd}</div>
@@ -2668,6 +2717,7 @@ R.c5=()=>{const k=S.core,have=k.have&&k.have!=='없어요'?k.have.replace(' 있�
   <div class="verdict ${verdict[0]}"><span class="vb">${verdict[0]==='good'?ic('check',14,2.8):'!'} ${verdict[1]}</span><b>${esc(verdict[2])}</b></div>
   <div class="fit con"><h4>고려할 점</h4><ul>${cons.map(([h,t])=>`<li><span class="mk warn">!</span><span><b>${h}</b>${esc(t)}</span></li>`).join('')}</ul></div>
   <div class="fit"><h4>그래도 잘 맞는 이유</h4><ul>${fits.map(([h,t])=>`<li><span class="mk">${ic('check',12,2.8)}</span><span><b>${h}</b>${esc(t)}</span></li>`).join('')}</ul></div>
+  ${(k.extra||[]).length?`<div class="xcard" style="margin:0"><h4>함께 넣은 관심 제품도 봤어요</h4>${k.extra.map(x=>{const f=extraFit(x);return `<div class="xrow"><div><b>${esc(x.name)}</b><small class="${f[0]}">${f[1]}</small></div><p>${esc(f[2])}</p></div>`}).join('')}</div>`:''}
   <p class="note" style="margin-top:-4px">후기 경향은 AI가 알고 있는 일반적인 정보예요. 실제 가격은 다음 화면에서 쇼핑몰 기준으로 보여드려요.</p>
   <button class="linkbtn" data-act="cBackCond">룩이 아직 아쉬워요 · 조건 바꿔서 다시 보기</button>
  </div>
@@ -2804,6 +2854,10 @@ function bindScreen(){
   const pq=dev.querySelector('#pairq');
   if(pq)pq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dev.querySelector('[data-act=cPairEnter]').click()}});
   if(pq)pq.addEventListener('input',()=>{S.core.pair.q=pq.value;const r=pairRule(S.core);if(r)dev.querySelector('#pairsug').innerHTML=pairSugHTML(r,pq.value)});
+  const xf=dev.querySelector('#xform');
+  if(xf){const xq=xf.querySelector('#xq'),clr=xf.querySelector('.clr');
+    xq.addEventListener('input',()=>{S.core.extraQ=xq.value;clr.hidden=!xq.value;dev.querySelector('#xsug').innerHTML=xSugHTML(xq.value)});
+    xf.addEventListener('submit',e=>{e.preventDefault();const ws=xq.value.trim().toLowerCase().split(/\s+/).filter(Boolean),m=ws.length?RANK.filter(r=>ws.every(w=>r[0].toLowerCase().includes(w))):[];if(addExtra(m.length===1?m[0][0]:xq.value)){render();dev.querySelector('#xq')?.focus()}})}
   const c3f=dev.querySelector('#c3file');
   if(c3f){c3f.addEventListener('change',()=>{const f=c3f.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{S.photo=rd.result;S.photoFile=f;S.photoDims={w:im.naturalWidth||1,h:im.naturalHeight||1};analyze();if(S.screen==='c3')render()};im.src=rd.result};rd.readAsDataURL(f)});
    dev.querySelector('label[for="c3file"]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c3f.click()}})}
@@ -2914,6 +2968,13 @@ dev.addEventListener('click',e=>{
     case 'cPairEnter':{const val=(dev.querySelector('#pairq')?.value||'').trim();if(!val){dev.querySelector('#pairq')?.focus();toast('제품 이름을 입력해 주세요');break}
       const r=pairRule(S.core);S.core.pair={typing:false,done:true,item:val};if(r)addOwned(r.types[0],val);render();break}
     case 'cPairYes':S.core.pair={typing:true,q:'',done:false,item:null};render();dev.querySelector('#pairq')?.focus();break;
+    case 'cXYes':{const k=S.core;k.extraAsk='yes';k.extra=k.extra||[];k.extraDone=false;render();dev.querySelector('#xq')?.focus();break}
+    case 'cXNo':S.core.extraAsk='no';S.core.extraDone=false;render();break;
+    case 'cXPick':if(addExtra(v)){render();toast(`‘${v}’도 함께 볼게요`);dev.querySelector('#xq')?.focus()}break;
+    case 'cXDel':S.core.extra.splice(+v,1);render();break;
+    case 'cXClear':S.core.extraQ='';render();dev.querySelector('#xq')?.focus();break;
+    case 'cXDone':S.core.extraDone=true;render();break;
+    case 'cXEdit':S.core.extraDone=false;render();dev.querySelector('#xq')?.focus();break;
     case 'cPairNo':S.core.pair={typing:false,done:true,item:null};render();break;
     case 'cPairPick':{const r=pairRule(S.core);S.core.pair={typing:false,done:true,item:v};if(r)addOwned(r.types[0],v);}render();toast(`‘${v}’도 함께 쓰는 방법으로 보여드릴게요`);break;
     case 'cUseKnown':{const k=S.core;
