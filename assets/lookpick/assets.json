@@ -1,0 +1,542 @@
+{
+  "natural": {
+    "label": "꾸안꾸 내추럴",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "natural/01-base-closeup.webp",
+        "guide": "natural/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "natural/02-shadow-closeup.webp",
+        "guide": "natural/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "natural/03-glitter-closeup.webp",
+        "guide": "natural/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "natural/04-eyeliner-closeup.webp",
+        "guide": "natural/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "natural/05-under-eye-closeup.webp",
+        "guide": "natural/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "natural/06-mascara-closeup.webp",
+        "guide": "natural/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "natural/07-lip-closeup.webp",
+        "guide": "natural/07-lip-guide.webp"
+      }
+    ]
+  },
+  "neat": {
+    "label": "베이직",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "neat/01-base-closeup.webp",
+        "guide": "neat/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "neat/02-shadow-closeup.webp",
+        "guide": "neat/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "neat/03-glitter-closeup.webp",
+        "guide": "neat/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "neat/04-eyeliner-closeup.webp",
+        "guide": "neat/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "neat/05-under-eye-closeup.webp",
+        "guide": "neat/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "neat/06-mascara-closeup.webp",
+        "guide": "neat/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "neat/07-lip-closeup.webp",
+        "guide": "neat/07-lip-guide.webp"
+      }
+    ]
+  },
+  "mute": {
+    "label": "뮤트",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "mute/01-base-closeup.webp",
+        "guide": "mute/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "mute/02-shadow-closeup.webp",
+        "guide": "mute/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "mute/03-glitter-closeup.webp",
+        "guide": "mute/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "mute/04-eyeliner-closeup.webp",
+        "guide": "mute/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "mute/05-under-eye-closeup.webp",
+        "guide": "mute/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "mute/06-mascara-closeup.webp",
+        "guide": "mute/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "mute/07-lip-closeup.webp",
+        "guide": "mute/07-lip-guide.webp"
+      }
+    ]
+  },
+  "juicy": {
+    "label": "과즙",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "juicy/01-base-closeup.webp",
+        "guide": "juicy/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "juicy/02-shadow-closeup.webp",
+        "guide": "juicy/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "juicy/03-glitter-closeup.webp",
+        "guide": "juicy/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "juicy/04-eyeliner-closeup.webp",
+        "guide": "juicy/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "juicy/05-under-eye-closeup.webp",
+        "guide": "juicy/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "juicy/06-mascara-closeup.webp",
+        "guide": "juicy/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "juicy/07-lip-closeup.webp",
+        "guide": "juicy/07-lip-guide.webp"
+      }
+    ]
+  },
+  "mauve": {
+    "label": "몽환",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "mauve/01-base-closeup.webp",
+        "guide": "mauve/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "mauve/02-shadow-closeup.webp",
+        "guide": "mauve/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "mauve/03-glitter-closeup.webp",
+        "guide": "mauve/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "mauve/04-eyeliner-closeup.webp",
+        "guide": "mauve/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "mauve/05-under-eye-closeup.webp",
+        "guide": "mauve/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "mauve/06-mascara-closeup.webp",
+        "guide": "mauve/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "mauve/07-lip-closeup.webp",
+        "guide": "mauve/07-lip-guide.webp"
+      }
+    ]
+  },
+  "lash": {
+    "label": "또렷 화려",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "lash/01-base-closeup.webp",
+        "guide": "lash/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "lash/02-shadow-closeup.webp",
+        "guide": "lash/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "lash/03-glitter-closeup.webp",
+        "guide": "lash/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "lash/04-eyeliner-closeup.webp",
+        "guide": "lash/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "lash/05-under-eye-closeup.webp",
+        "guide": "lash/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "lash/06-mascara-closeup.webp",
+        "guide": "lash/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "lash/07-lip-closeup.webp",
+        "guide": "lash/07-lip-guide.webp"
+      }
+    ]
+  },
+  "smoky": {
+    "label": "세미 스모키",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "smoky/01-base-closeup.webp",
+        "guide": "smoky/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "smoky/02-shadow-closeup.webp",
+        "guide": "smoky/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "smoky/03-glitter-closeup.webp",
+        "guide": "smoky/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "smoky/04-eyeliner-closeup.webp",
+        "guide": "smoky/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "smoky/05-under-eye-closeup.webp",
+        "guide": "smoky/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "smoky/06-mascara-closeup.webp",
+        "guide": "smoky/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "smoky/07-lip-closeup.webp",
+        "guide": "smoky/07-lip-guide.webp"
+      }
+    ]
+  },
+  "redlip": {
+    "label": "레드 포인트",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "redlip/01-base-closeup.webp",
+        "guide": "redlip/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "redlip/02-shadow-closeup.webp",
+        "guide": "redlip/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "redlip/03-glitter-closeup.webp",
+        "guide": "redlip/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "redlip/04-eyeliner-closeup.webp",
+        "guide": "redlip/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "redlip/05-under-eye-closeup.webp",
+        "guide": "redlip/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "redlip/06-mascara-closeup.webp",
+        "guide": "redlip/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "redlip/07-lip-closeup.webp",
+        "guide": "redlip/07-lip-guide.webp"
+      }
+    ]
+  },
+  "glam": {
+    "label": "건강 글램",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "glam/01-base-closeup.webp",
+        "guide": "glam/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "glam/02-shadow-closeup.webp",
+        "guide": "glam/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "glam/03-glitter-closeup.webp",
+        "guide": "glam/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "glam/04-eyeliner-closeup.webp",
+        "guide": "glam/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "glam/05-under-eye-closeup.webp",
+        "guide": "glam/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "glam/06-mascara-closeup.webp",
+        "guide": "glam/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "glam/07-lip-closeup.webp",
+        "guide": "glam/07-lip-guide.webp"
+      }
+    ]
+  },
+  "idol": {
+    "label": "아이돌 뽀용",
+    "steps": [
+      {
+        "id": "01-base",
+        "label": "베이스",
+        "tip": "얼굴 중심에 얇게 올리고 볼 바깥쪽으로 펴 발라요.",
+        "closeup": "idol/01-base-closeup.webp",
+        "guide": "idol/01-base-guide.webp"
+      },
+      {
+        "id": "02-shadow",
+        "label": "베이스 섀도",
+        "tip": "눈두덩에 얇게 펴 바르고 위쪽 경계를 풀어줘요.",
+        "closeup": "idol/02-shadow-closeup.webp",
+        "guide": "idol/02-shadow-guide.webp"
+      },
+      {
+        "id": "03-glitter",
+        "label": "글리터",
+        "tip": "눈을 떴을 때 보이는 눈두덩 중앙에 톡톡 얹어요.",
+        "closeup": "idol/03-glitter-closeup.webp",
+        "guide": "idol/03-glitter-guide.webp"
+      },
+      {
+        "id": "04-eyeliner",
+        "label": "아이라인",
+        "tip": "윗속눈썹 바깥쪽을 따라 그리고 눈꼬리에서만 짧게 빼요.",
+        "closeup": "idol/04-eyeliner-closeup.webp",
+        "guide": "idol/04-eyeliner-guide.webp"
+      },
+      {
+        "id": "05-under-eye",
+        "label": "언더 포인트",
+        "tip": "눈 밑 앞머리에서 중앙까지 가늘게 쓸어요.",
+        "closeup": "idol/05-under-eye-closeup.webp",
+        "guide": "idol/05-under-eye-guide.webp"
+      },
+      {
+        "id": "06-mascara",
+        "label": "마스카라",
+        "tip": "윗속눈썹 뿌리에서 위로 빗어 올려요.",
+        "closeup": "idol/06-mascara-closeup.webp",
+        "guide": "idol/06-mascara-guide.webp"
+      },
+      {
+        "id": "07-lip",
+        "label": "립",
+        "tip": "입술 안쪽에 먼저 바른 뒤 입술 경계 안에서 가볍게 펴줘요.",
+        "closeup": "idol/07-lip-closeup.webp",
+        "guide": "idol/07-lip-guide.webp"
+      }
+    ]
+  }
+}
