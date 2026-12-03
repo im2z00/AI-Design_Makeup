@@ -1565,7 +1565,7 @@ R.s0=()=>{const i=Math.min(S.obPage||0,OB_N-1);
    <p class="ob-note ob-in" style="--d:2460ms">사진 속 색상과 얼굴 분석은 AI 추정이라 실제와 다를 수 있어요. 결과마다 근거를 함께 보여드릴게요.</p>
   </div></section>
  </div>
- <div class="foot"><button class="cta ob-cta" data-act="obNext" id="obcta">${i===OB_N-1?'1분 만에 시작하기':'다음'}</button></div></div>`};
+ <div class="foot"><button class="cta ob-cta go" data-act="obNext" id="obcta">시작하기</button></div></div>`};
 
 R.s1=()=>`<div class="scr">${statusBar()}${topBar(1)}
  <div class="body">
@@ -2770,7 +2770,9 @@ function bindScreen(){
     dev.querySelectorAll('.dots button').forEach(b=>b.addEventListener('click',hold));
     const auto=()=>{if(tok!==carTok||!dev.contains(car))return;
       if(Date.now()-(+car.dataset.hold||0)<7000){later(auto,1500);return}
-      const n=car.querySelectorAll('.slide').length,w=car.querySelector('.slide').offsetWidth+12;car.scrollTo({left:w*((S.slide+1)%n),behavior:'smooth'});later(auto,3800)};
+      const n=car.querySelectorAll('.slide').length,w=car.querySelector('.slide').offsetWidth+12;
+      if(S.slide>=n-1){const ob=dev.querySelector('#ob');if(ob&&!(S.obPage>0))ob._go(1);return} // after STEP 4, move on to page 2 by itself
+      car.scrollTo({left:w*((S.slide+1)%n),behavior:'smooth'});later(auto,3800)};
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)later(auto,3800);
     car.addEventListener('scroll',()=>{const w=car.querySelector('.slide').offsetWidth+12;const i=Math.round(car.scrollLeft/w);if(i!==S.slide){S.slide=i;dev.querySelectorAll('.dots button').forEach((b,k)=>b.classList.toggle('on',k===i))}},{passive:true});
   }
@@ -2778,7 +2780,7 @@ function bindScreen(){
   if(ob){
     const pages=[...ob.querySelectorAll('.obp')],prog=[...dev.querySelectorAll('.ob-prog i')],cta=dev.querySelector('#obcta'),skip=dev.querySelector('.ob-skip');
     const set=i=>{S.obPage=i;pages.forEach((p,k)=>p.classList.toggle('act',k===i));prog.forEach((g,k)=>g.classList.toggle('on',k<=i));
-      cta.textContent=i===OB_N-1?'1분 만에 시작하기':'다음';cta.classList.toggle('go',i===OB_N-1);if(skip)skip.hidden=i===OB_N-1};
+      if(skip)skip.hidden=i===OB_N-1};
     ob._go=i=>{i=Math.max(0,Math.min(OB_N-1,i));set(i);ob.scrollTo({left:ob.clientWidth*i,behavior:'smooth'})};
     ob.scrollLeft=(S.obPage||0)*ob.clientWidth;set(Math.min(S.obPage||0,OB_N-1));
     let st=0;ob.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(ob.scrollLeft/ob.clientWidth);if(i!==S.obPage)set(i)},90)},{passive:true});
@@ -2886,7 +2888,7 @@ dev.addEventListener('click',e=>{
       if(S.screen==='pc'){S.pc=null;S.pcSkipped=true;}
       if(S.screen==='shelf'){S.shelf.skipped=true;}
       next(S.screen);break;
-    case 'obNext':{const ob=dev.querySelector('#ob');if((S.obPage||0)>=OB_N-1){S.obPage=0;next('s0')}else ob._go((S.obPage||0)+1);break}
+    case 'obNext':S.obPage=0;next('s0');break;
     case 'obSkip':dev.querySelector('#ob')._go(OB_N-1);break;
     case 'slide':{const car=dev.querySelector('#car');const w=car.querySelector('.slide').offsetWidth+12;car.scrollTo({left:w*+el.dataset.i,behavior:'smooth'});break}
     case 'dice':{let n;do{n=NICK_ADJ[Math.random()*NICK_ADJ.length|0]+' '+NICK_NOUN[Math.random()*NICK_NOUN.length|0]}while(n===S.nick||n.length>10);
