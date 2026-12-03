@@ -2484,9 +2484,9 @@ function lookSteps(){
   const pr=pairRule(k),pa=k.pair;
   if(pr&&pa&&pa.done){
     const ps={key:'pair',area:pr.area,item:pa.item||`${pr.need} 없이`,tag:pa.item?'기존':'방법',src:pa.item?'직접 입력':'가진 제품으로',est:false,
-      how:[pa.item?pr.with:pr.without],tip:pa.item?'관심 제품을 다 바른 뒤에 더해야 발색이 탁해지지 않아요':'나중에 사게 되면 조건 바꾸기에서 다시 넣을 수 있어요',fix:null,
+      how:[pa.item?pr.with:pr.without],tip:pr.before?'라인을 먼저 잡아두면 립이 경계 밖으로 번지지 않아요':pa.item?'관심 제품을 다 바른 뒤에 더해야 발색이 탁해지지 않아요':'나중에 사게 되면 조건 바꾸기에서 다시 넣을 수 있어요',fix:null,
       why:pa.item?`${pr.why.replace(/요\.$/,'요')} 입력하신 제품으로 넣었어요`:`${josa(pr.need,'이','가')} 없다고 하셔서 가진 제품만으로 같은 효과를 내는 방법이에요`};
-    const at=pr.before?steps.findIndex(s=>s.key===pr.before):steps.findIndex(s=>s.key===pr.after)+1;
+    const at=pr.before==='lip'?steps.findIndex(s=>s.area==='립'):pr.before?steps.findIndex(s=>s.key===pr.before):steps.findIndex(s=>s.key===pr.after)+1;
     steps.splice(at<0?steps.length:at,0,ps);
   }
   steps=steps.map(s=>{
@@ -2558,12 +2558,13 @@ function stepNote(s){
   }
   if(s.area==='베이스')return /T존|파우더/.test(how)?'T존만 파우더로 눌러주기':/픽서/.test(how)?'중앙→바깥 얇게, 마지막에 픽서':'얼굴 중앙에서 바깥으로 얇게';
   if(s.area==='치크')return /바깥|광대/.test(how)?'광대 위에서 바깥쪽으로':'볼 중앙에 동그랗게';
-  return /안쪽/.test(how)?'안쪽부터 바깥으로 그라데이션':'립 라인까지 꽉 채우기';
+  if(s.key==='pair')return /컨실러/.test(how)?'컨실러로 입술 경계 정리':'입술 윤곽 따라 라인 먼저';
+  return /안쪽/.test(how)?'안쪽부터 바깥으로 그라데이션':'입술 라인 안쪽까지 채우기';
 }
 // 'fill to the lip line' steps use the lip-liner guide (same framing as 07-lip, so the close-up is shared)
 function assetFor(s){
   const id=lookAssetId(),i=assetStep(s),a=LOOK_ASSETS[id][i];
-  if(i===6&&stepNote(s)==='립 라인까지 꽉 채우기')return['입술 윤곽을 따라 라인을 먼저 잡고, 그 안을 꽉 채워 발라요.',`${id}/08-lipliner-guide.webp`,a[2]];
+  if(s.key==='pair'&&s.area==='립')return['입술 윤곽을 따라 라인을 먼저 잡아요.',`${id}/08-lipliner-guide.webp`,a[2]];
   return a;
 }
 let lastGuideNote='';
